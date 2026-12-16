@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "Пользователь",
+  "class": "Исследователь",
+  "level": 1,
+  "xp": 0,
+  "xp_to_next": 100,
+  "total_xp": 0,
+  "streak": 0,
+  "last_active": null,
+  "focus_minutes": 0,
+  "habits": [
+    {
+      "id": "morning-ritual",
+      "name": "Утренний ритуал",
+      "difficulty": "easy",
+      "xp": 10,
+      "history": []
+    },
+    {
+      "id": "deep-work",
+      "name": "Глубокая работа 60 минут",
+      "difficulty": "medium",
+      "xp": 20,
+      "history": []
+    },
+    {
+      "id": "evening-review",
+      "name": "Вечерний разбор дня",
+      "difficulty": "easy",
+      "xp": 10,
+      "history": []
+    },
+    {
+      "id": "movement",
+      "name": "Движение 30 минут",
+      "difficulty": "hard",
+      "xp": 35,
+      "history": []
+    }
+  ]
+}
