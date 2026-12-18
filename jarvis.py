@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parent
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Собрать парсер аргументов командной строки.
+
+    Подкоманды соответствуют разделам README: status, habits, add, check и focus.
+    """
     parser = argparse.ArgumentParser(
         prog="jarvis",
         description="Локальный трекер привычек: привычки, серии дней и RPG-прокачка.",
@@ -55,6 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _print_status(character: Character) -> None:
+    """Вывести карточку персонажа: уровень, XP, серию, фокус и привычки."""
     info = character.status()
     print(f"{info['name']} — {info['class']}, уровень {info['level']}")
     print(f"XP: {info['xp']}/{info['xp_to_next']} (всего {info['total_xp']})")
@@ -69,6 +74,11 @@ def _print_status(character: Character) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Точка входа CLI.
+
+    Возвращает 0 при успехе и 1, если команда завершилась доменной ошибкой
+    (например, привычка уже отмечена или файл состояния не найден).
+    """
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     args = build_parser().parse_args(argv)
